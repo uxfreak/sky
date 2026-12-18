@@ -5,12 +5,11 @@
 ## Install
 
 ```sh
-git clone https://github.com/uxfreak/sky && cd sky
-scripts/install.sh        # builds, copies sky to ~/.local/bin
+brew install uxfreak/tap/sky
 sky setup                 # allow Accessibility once
 ```
 
-Needs macOS 14+, ChatGPT with Skydive, and the Swift toolchain (`xcode-select --install`).
+Needs macOS 14+, ChatGPT with Skydive, and the Swift toolchain (`xcode-select --install`); Homebrew builds sky from source. Without Homebrew: `git clone https://github.com/uxfreak/sky && cd sky && scripts/install.sh`.
 
 ## Use
 
