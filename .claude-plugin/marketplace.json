@@ -1,0 +1,14 @@
+{
+  "name": "sky",
+  "description": "The sky CLI and its agent skill for ChatGPT Skydive on macOS.",
+  "owner": {
+    "name": "Saurabh Suman"
+  },
+  "plugins": [
+    {
+      "name": "sky",
+      "source": "./",
+      "description": "Run tasks in visible Mac apps through ChatGPT Skydive with the sky CLI."
+    }
+  ]
+}

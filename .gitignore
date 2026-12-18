@@ -1,0 +1,8 @@
+.build/
+reference/
+*.build.json
+.DS_Store
+design/
+notes/
+gen/
+usability/

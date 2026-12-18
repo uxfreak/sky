@@ -1,0 +1,16 @@
+{
+  "name": "sky",
+  "version": "0.1.0",
+  "description": "Let Claude run tasks in visible Mac apps through ChatGPT Skydive with the `sky` CLI: a fair queue for many sessions, never resends, job ids to follow up.",
+  "author": {
+    "name": "Saurabh Suman"
+  },
+  "license": "MIT",
+  "keywords": [
+    "skydive",
+    "macos",
+    "desktop",
+    "accessibility",
+    "cli"
+  ]
+}

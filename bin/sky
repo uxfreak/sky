@@ -1,0 +1,24 @@
+#!/bin/sh
+# Plugin launcher for sky: builds the bundled Swift source once per source version, then runs it.
+# The build lives in ~/Library/Caches/sky-plugin/<hash>/, never inside the plugin folder.
+set -eu
+here=$(cd "$(dirname "$0")/.." && pwd -P)
+key=$(cd "$here" && find Package.swift Sources -type f -name '*.swift' | LC_ALL=C sort | xargs cat | shasum | cut -c1-16)
+cache="${SKY_PLUGIN_CACHE:-$HOME/Library/Caches/sky-plugin}/$key"
+bin="$cache/release/sky"
+if [ ! -x "$bin" ]; then
+  if [ "$(uname -s)" != Darwin ]; then echo "sky: needs macOS (Skydive is a Mac app)" >&2; exit 69; fi
+  if ! command -v swift >/dev/null 2>&1; then
+    echo "sky: first run needs the Swift toolchain. Install it with: xcode-select --install" >&2; exit 69
+  fi
+  echo "sky: building from source (first run only, about a minute)…" >&2
+  mkdir -p "$cache"
+  lock="$cache.lock"
+  # One build at a time when several sessions start together; the others wait, then reuse it.
+  until mkdir "$lock" 2>/dev/null; do sleep 1; [ -x "$bin" ] && exec "$bin" "$@"; done
+  trap 'rmdir "$lock" 2>/dev/null' EXIT
+  [ -x "$bin" ] || swift build -c release --product sky --package-path "$here" --scratch-path "$cache" >&2 \
+    || { echo "sky: build failed (see above)" >&2; exit 70; }
+  rmdir "$lock"; trap - EXIT
+fi
+exec "$bin" "$@"
