@@ -58,20 +58,20 @@ To stop permission prompts, allow `Bash(sky *)` in Claude Code, or add `prefix_r
 <details>
 <summary><b>Under the hood</b></summary>
 
-### Compared with skydive-mac-cli 1.1.0
+### What it handles
 
-| Situation | skydive-mac-cli | sky |
-|---|---|---|
-| Two or more sessions at once | second fails `busy` | fair queue with a visible position |
-| You are using Skydive, or a draft is open | collision or focus error | waits for Skydive to be idle |
-| Timed out while the task still runs | the next caller can overlap | stays busy until Skydive is idle |
-| Identical prompts from two callers | matched by text; they collide | matched by a unique marker |
-| After a timeout or Ctrl-C | nothing to follow | `sky wait <job>`, never resent |
-| Install | `npx` on every call | one native binary |
+| Situation | sky |
+|---|---|
+| Two or more sessions at once | a fair queue with a visible position |
+| You are using Skydive, or a draft is open | waits for Skydive to be idle |
+| A task times out while it still runs | stays busy until Skydive is idle |
+| Identical prompts from two callers | each matched by a unique marker |
+| After a timeout or Ctrl-C | `sky wait <job>`, never resent |
+| Install | one native binary |
 
 ### Safe and cheap
 
-- **One slot, many waiters, no daemon.** Each waiter holds a locked ticket in `~/Library/Application Support/sky/queue`. The lowest live ticket takes the slot, plus the original CLI's lock, so the two never drive at once. The kernel frees locks when a process dies. Waiters sleep on kqueue and use no CPU.
+- **One slot, many waiters, no daemon.** Each waiter holds a locked ticket in `~/Library/Application Support/sky/queue`. The lowest live ticket takes the slot, plus the lock other Skydive CLIs use, so they never drive at once. The kernel frees locks when a process dies. Waiters sleep on kqueue and use no CPU.
 - **Sent at most once.** The draft and focus are checked before Return; the job is written to disk before Return is pressed. Retries are always explicit.
 - **Read-only on Skydive's store.** Opened read-only, schema version pinned; if anything changes, sky stops (`store_changed`).
 
